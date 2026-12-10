@@ -42,7 +42,7 @@ void setup() {
   origins = new String[numBoats];
   dayNumbers = new int[numBoats];
 
-  // 2. copy each row of the table into our arrays
+  // copy each row of the table into the arrays
   for (int i = 0; i < numBoats; i++) {
     dates[i] = table.getString(i, 0).trim();       // column 0 = date
     initials[i] = table.getString(i, 1).trim();    // column 1 = friend_initials
@@ -62,7 +62,7 @@ void setup() {
     }
   }
 
-  // 3. find the first and last day in the data
+  //find the first and last day in the data
   minDay = dayNumbers[0];
   maxDay = dayNumbers[0];
   firstDate = dates[0];
@@ -79,7 +79,7 @@ void setup() {
   }
   pixelsPerDay = (rightEdge - leftEdge) / (maxDay - minDay);
 
-  // 4. make one Boat object for every row
+  //make one boat for every row
   boats = new Boat[numBoats];
   for (int i = 0; i < numBoats; i++) {
 
@@ -114,7 +114,7 @@ void draw() {
   }
 }
 //methods
-// turns an origin name into a lane number (0 = top lane)
+// turns an origin name into a lane number
 int laneOf(String origin) {
   if (origin.equals("Primary")) {
     return 0;
